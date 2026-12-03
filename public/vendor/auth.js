@@ -3,51 +3,62 @@
  * Ensures all browser fetch requests to /api/* include the required x-api-key header.
  */
 (function() {
+  let promptCancelledThisLoad = false;
+
   function getApiKey() {
-    let key = sessionStorage.getItem('mailcheck_api_key');
-    if (!key) {
+    let key = localStorage.getItem('mailcheck_api_key');
+    if (!key && !promptCancelledThisLoad) {
       key = prompt('Enter MailCheck Admin API Key (found in data/.admin_key or your .env file):');
       if (key && key.trim()) {
         key = key.trim();
-        sessionStorage.setItem('mailcheck_api_key', key);
+        localStorage.setItem('mailcheck_api_key', key);
+      } else {
+        promptCancelledThisLoad = true;
       }
     }
     return key || '';
   }
 
+  function setApiKeyHeader(init, key) {
+    init.headers = init.headers || {};
+    if (init.headers instanceof Headers) {
+      if (!init.headers.has('x-api-key') && !init.headers.has('Authorization')) {
+        init.headers.set('x-api-key', key);
+      }
+    } else if (Array.isArray(init.headers)) {
+      init.headers.push(['x-api-key', key]);
+    } else {
+      if (!init.headers['x-api-key'] && !init.headers['Authorization']) {
+        init.headers['x-api-key'] = key;
+      }
+    }
+  }
+
   const originalFetch = window.fetch;
   window.fetch = async function(resource, init = {}) {
     if (typeof resource === 'string' && resource.startsWith('/api/')) {
-      init.headers = init.headers || {};
-      if (init.headers instanceof Headers) {
-        if (!init.headers.has('x-api-key') && !init.headers.has('Authorization')) {
-          init.headers.set('x-api-key', getApiKey());
-        }
-      } else if (Array.isArray(init.headers)) {
-        init.headers.push(['x-api-key', getApiKey()]);
-      } else {
-        if (!init.headers['x-api-key'] && !init.headers['Authorization']) {
-          init.headers['x-api-key'] = getApiKey();
-        }
-      }
+      setApiKeyHeader(init, getApiKey());
     }
 
     const res = await originalFetch(resource, init);
 
-    // If 401 Unauthorized, prompt user to re-enter key
-    if (res.status === 401 && typeof resource === 'string' && resource.startsWith('/api/')) {
-      sessionStorage.removeItem('mailcheck_api_key');
+    // If 401 Unauthorized, prompt user once to re-enter key
+    if (res.status === 401 && typeof resource === 'string' && resource.startsWith('/api/') && !promptCancelledThisLoad) {
+      localStorage.removeItem('mailcheck_api_key');
       const retryKey = prompt('Invalid API Key. Please re-enter your MailCheck Admin API Key:');
       if (retryKey && retryKey.trim()) {
-        sessionStorage.setItem('mailcheck_api_key', retryKey.trim());
+        const clean = retryKey.trim();
+        localStorage.setItem('mailcheck_api_key', clean);
         if (init.headers instanceof Headers) {
-          init.headers.set('x-api-key', retryKey.trim());
+          init.headers.set('x-api-key', clean);
         } else if (Array.isArray(init.headers)) {
-          init.headers.push(['x-api-key', retryKey.trim()]);
+          init.headers.push(['x-api-key', clean]);
         } else {
-          init.headers['x-api-key'] = retryKey.trim();
+          init.headers['x-api-key'] = clean;
         }
         return originalFetch(resource, init);
+      } else {
+        promptCancelledThisLoad = true;
       }
     }
 

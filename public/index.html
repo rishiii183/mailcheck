@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <script src="/vendor/auth.js"></script>
   <meta charset="UTF-8">
@@ -7,19 +8,20 @@
   <link rel="stylesheet" href="/css/style.css">
   <script src="/vendor/chart.js"></script>
 </head>
+
 <body>
   <div class="sidebar">
     <div class="sidebar-brand">
       <span class="brand-dot"></span> MailCheck
     </div>
     <ul class="nav-links">
-      <li><a href="/" class="active">📊 Overview</a></li>
-      <li><a href="/campaigns.html">🚀 Campaigns</a></li>
-      <li><a href="/mailboxes.html">📬 Mailboxes & Warm-up</a></li>
-      <li><a href="/verifier.html">🛡️ Email Verifier</a></li>
-      <li><a href="/replies.html">💬 Replies Inbox</a></li>
-      <li><a href="/suppression.html">🚫 Suppression List</a></li>
-      <li><a href="/settings.html">⚙️ Settings</a></li>
+      <li><a href="/" class="active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Overview</a></li>
+      <li><a href="/campaigns.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg> Campaigns</a></li>
+      <li><a href="/mailboxes.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Mailboxes &amp; Warm-up</a></li>
+      <li><a href="/verifier.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Email Verifier</a></li>
+      <li><a href="/replies.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Replies Inbox</a></li>
+      <li><a href="/suppression.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> Suppression List</a></li>
+      <li><a href="/settings.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> Settings</a></li>
     </ul>
     <div class="sidebar-footer">
       Self-hosted on localhost:3000
@@ -43,7 +45,6 @@
         </select>
       </div>
     </div>
-
     <!-- KPI Metric Cards -->
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -79,7 +80,8 @@
     </div>
 
     <div style="font-size: 11px; color: var(--text-muted); margin-top: -12px; margin-bottom: 24px;">
-      * Open rates are statistical estimates due to privacy protections (Apple Mail Privacy Protection, Google Image Proxy) and automated mail scanning.
+      * Open rates are statistical estimates due to privacy protections (Apple Mail Privacy Protection, Google Image
+      Proxy) and automated mail scanning.
     </div>
 
     <!-- Activity Chart -->
@@ -109,7 +111,9 @@
             </tr>
           </thead>
           <tbody id="campaignsTableBody">
-            <tr><td colspan="8" style="text-align:center; color: var(--text-muted);">Loading campaigns...</td></tr>
+            <tr>
+              <td colspan="8" style="text-align:center; color: var(--text-muted);">Loading campaigns...</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -126,16 +130,20 @@
         const container = document.getElementById('bannerContainer');
         container.innerHTML = '';
 
+        const infoIcon = '<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+        const warnIcon = '<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+        const alertIcon = '<svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+
         if (!data.port25.checked) {
           container.innerHTML += `
-            <div class="banner banner-info" style="background:rgba(59,130,246,0.15); border-left:4px solid #3b82f6; padding:12px; margin-bottom:12px; border-radius:6px;">
-              <span>ℹ️ <strong>Port 25 Check:</strong> Checking outbound port 25 availability...</span>
+            <div class="banner banner-info" style="background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); color:#93c5fd;">
+              <span class="banner-row">${infoIcon} <span><strong>Port 25 Check:</strong> Checking outbound port 25 availability...</span></span>
             </div>
           `;
         } else if (!data.port25.available) {
           container.innerHTML += `
             <div class="banner banner-warning">
-              <span>⚠️ <strong>Port 25 Outbound Blocked:</strong> Direct SMTP mailbox probe is blocked by your ISP or firewall. Email verification will mark SMTP checks as "unknown" without failing.</span>
+              <span class="banner-row">${warnIcon} <span><strong>Port 25 Outbound Blocked:</strong> Direct SMTP mailbox probe is blocked by your ISP or firewall. Email verification will mark SMTP checks as "unknown" without failing.</span></span>
             </div>
           `;
         }
@@ -143,7 +151,7 @@
         if (data.smtpIdentity && data.smtpIdentity.warning) {
           container.innerHTML += `
             <div class="banner banner-warning">
-              <span>⚠️ <strong>SMTP Identity Unconfigured:</strong> ${data.smtpIdentity.warning} Set <code>VERIFY_HELO_HOST</code> and <code>VERIFY_MAIL_FROM</code> in <code>.env</code>.</span>
+              <span class="banner-row">${warnIcon} <span><strong>SMTP Identity Unconfigured:</strong> ${data.smtpIdentity.warning} Set <code>VERIFY_HELO_HOST</code> and <code>VERIFY_MAIL_FROM</code> in <code>.env</code>.</span></span>
             </div>
           `;
         }
@@ -151,7 +159,7 @@
         if (data.publicServer.warning) {
           container.innerHTML += `
             <div class="banner banner-warning">
-              <span>⚠️ <strong>Public Base URL Unset:</strong> ${data.publicServer.warning} Configure <code>PUBLIC_BASE_URL</code> in <a href="/settings.html" style="color:inherit; text-decoration:underline;">Settings</a>.</span>
+              <span class="banner-row">${warnIcon} <span><strong>Public Base URL Unset:</strong> ${data.publicServer.warning} Configure <code>PUBLIC_BASE_URL</code> in <a href="/settings.html" style="color:inherit; text-decoration:underline;">Settings</a>.</span></span>
             </div>
           `;
         }
@@ -159,7 +167,7 @@
         if (data.compliance.warning) {
           container.innerHTML += `
             <div class="banner banner-danger">
-              <span>🛑 <strong>Compliance Notice:</strong> ${data.compliance.warning} Configure in <a href="/settings.html" style="color:inherit; text-decoration:underline;">Settings</a>.</span>
+              <span class="banner-row">${alertIcon} <span><strong>Compliance Notice:</strong> ${data.compliance.warning} Configure in <a href="/settings.html" style="color:inherit; text-decoration:underline;">Settings</a>.</span></span>
             </div>
           `;
         }
@@ -283,4 +291,5 @@
     loadCampaigns();
   </script>
 </body>
+
 </html>

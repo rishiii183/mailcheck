@@ -194,6 +194,33 @@ body {
   box-shadow: 0 0 8px var(--primary);
 }
 
+.nav-links a svg.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover svg.nav-icon,
+.nav-links a.active svg.nav-icon {
+  opacity: 1;
+  color: #a5b4fc;
+}
+
+.icon-inline {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+
+.banner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .sidebar-footer {
   margin-top: auto;
   padding: 16px 20px;

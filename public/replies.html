@@ -12,13 +12,13 @@
       <span class="brand-dot"></span> MailCheck
     </div>
     <ul class="nav-links">
-      <li><a href="/">📊 Overview</a></li>
-      <li><a href="/campaigns.html">🚀 Campaigns</a></li>
-      <li><a href="/mailboxes.html">📬 Mailboxes & Warm-up</a></li>
-      <li><a href="/verifier.html">🛡️ Email Verifier</a></li>
-      <li><a href="/replies.html" class="active">💬 Replies Inbox</a></li>
-      <li><a href="/suppression.html">🚫 Suppression List</a></li>
-      <li><a href="/settings.html">⚙️ Settings</a></li>
+      <li><a href="/"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Overview</a></li>
+      <li><a href="/campaigns.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg> Campaigns</a></li>
+      <li><a href="/mailboxes.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Mailboxes &amp; Warm-up</a></li>
+      <li><a href="/verifier.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Email Verifier</a></li>
+      <li><a href="/replies.html" class="active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Replies Inbox</a></li>
+      <li><a href="/suppression.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> Suppression List</a></li>
+      <li><a href="/settings.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> Settings</a></li>
     </ul>
     <div class="sidebar-footer">Self-hosted on localhost:3000</div>
   </div>
@@ -41,9 +41,9 @@
     <!-- Sentiment Filter Pills -->
     <div style="display:flex; gap:8px; margin-bottom: 20px;">
       <button class="btn btn-primary btn-sm label-filter" onclick="filterByLabel('all', this)">All Sentiments</button>
-      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('interested', this)">Interested 🌟</button>
-      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('neutral', this)">Neutral 💬</button>
-      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('not_interested', this)">Not Interested ❌</button>
+      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('interested', this)">Interested</button>
+      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('neutral', this)">Neutral</button>
+      <button class="btn btn-secondary btn-sm label-filter" onclick="filterByLabel('not_interested', this)">Not Interested</button>
     </div>
 
     <!-- Replies List -->
@@ -93,7 +93,7 @@
                   ${labelBadge}
                   ${r.is_auto_reply ? '<span class="badge badge-warn">AUTO-REPLY</span>' : ''}
                   <button class="btn btn-secondary btn-sm" onclick="toggleHandled(${r.id}, ${r.handled ? 0 : 1})">
-                    ${r.handled ? '✓ Mark Unhandled' : 'Mark Handled'}
+                    ${r.handled ? 'Mark Unhandled' : 'Mark Handled'}
                   </button>
                 </div>
               </div>
@@ -103,9 +103,9 @@
 
               <div style="display:flex; gap:6px; align-items:center;">
                 <span style="font-size:12px; color:var(--text-secondary); margin-right:4px;">Set Sentiment:</span>
-                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'interested')">🌟 Interested</button>
-                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'neutral')">💬 Neutral</button>
-                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'not_interested')">❌ Not Interested</button>
+                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'interested')">Interested</button>
+                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'neutral')">Neutral</button>
+                <button class="btn btn-secondary btn-sm" onclick="setLabel(${r.id}, 'not_interested')">Not Interested</button>
               </div>
             </div>
           `;
